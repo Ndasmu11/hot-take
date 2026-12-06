@@ -6,8 +6,9 @@ const TAKE =
 	"Your AI coding agent is only as smart as your test suite: a fast one turns it into a teammate, a slow one turns it into a confident guesser.";
 
 const LIMIT = 199;
-if (TAKE.length < 1 || TAKE.length > LIMIT || !TAKE.trim()) {
-	throw new Error(`entry.txt must be 1..${LIMIT} characters, got ${TAKE.length}`);
+const chars = [...TAKE].length;
+if (chars < 1 || chars > LIMIT || !TAKE.trim()) {
+	throw new Error(`entry.txt must be 1..${LIMIT} characters, got ${chars}`);
 }
 
 mkdirSync("/output", { recursive: true });
